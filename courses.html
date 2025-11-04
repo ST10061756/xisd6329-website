@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Courses – Duza’s Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div data-include="header"></div>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2>Courses</h2>
+        <p class="lead">Professional training with clear, upfront pricing. Choose a course and book below. Payment at the shop.</p>
+        <div class="course-grid">
+          <article class="course-card">
+            <div class="card-head">
+              <h3>1 Day Advanced Class</h3>
+              <span class="price">R3000</span>
+            </div>
+            <div class="divider"></div>
+            <ul class="meta">
+              <li>Skill enhancement</li>
+              <li>Techniques, trimming, curls</li>
+              <li>Bleach & color, precautions</li>
+              <li>Marketing & customer care</li>
+              <li>Mentorship</li>
+            </ul>
+            <div class="actions"><button class="btn" data-course="1-day-advanced">Book this course</button></div>
+          </article>
+
+          <article class="course-card">
+            <div class="card-head">
+              <h3>5 Days Advanced (with kit)</h3>
+              <span class="price">R20 000</span>
+            </div>
+            <div class="divider"></div>
+            <ul class="meta">
+              <li>All advanced features</li>
+              <li>Kit with detailer trimmer</li>
+              <li>Dye application</li>
+              <li>Marketing & customer care</li>
+              <li>Mentorship</li>
+            </ul>
+            <div class="actions"><button class="btn" data-course="5-day-advanced" data-kit="with">Book this course</button></div>
+          </article>
+
+          <article class="course-card">
+            <div class="card-head">
+              <h3>5 Days Advanced (without kit)</h3>
+              <span class="price">R15 000</span>
+            </div>
+            <div class="divider"></div>
+            <ul class="meta">
+              <li>All advanced features</li>
+              <li>No kit included</li>
+            </ul>
+            <div class="actions"><button class="btn" data-course="5-day-advanced" data-kit="without">Book this course</button></div>
+          </article>
+        </div>
+
+        <div class="course-grid centered" style="margin-top:18px;">
+          <article class="course-card">
+            <div class="card-head">
+              <h3>5 Days Beginner (with kit)</h3>
+              <span class="price">R15 000</span>
+            </div>
+            <div class="divider"></div>
+            <ul class="meta">
+              <li>Basic hairstyles & shaping</li>
+              <li>Dye application & trimming</li>
+              <li>Marketing skills</li>
+              <li>Customer care & mentorship</li>
+              <li>Kit included</li>
+            </ul>
+            <div class="actions"><button class="btn" data-course="5-day-beginner" data-kit="with">Book this course</button></div>
+          </article>
+
+          <article class="course-card">
+            <div class="card-head">
+              <h3>5 Days Beginner (without kit)</h3>
+              <span class="price">R10 000</span>
+            </div>
+            <div class="divider"></div>
+            <ul class="meta">
+              <li>Basic hairstyles & shaping</li>
+              <li>Dye application & trimming</li>
+              <li>Marketing skills</li>
+              <li>Customer care & mentorship</li>
+              <li>No kit included</li>
+            </ul>
+            <div class="actions"><button class="btn" data-course="5-day-beginner" data-kit="without">Book this course</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="book" class="section">
+      <div class="container">
+        <h2>Book a Course</h2>
+        <form id="course-booking" class="booking form">
+          <label for="course">Course</label>
+          <select id="course" name="course" class="input" required>
+            <option value="1-day-advanced" data-price="3000">1 day advanced class — R3000</option>
+            <option value="5-day-advanced" data-price="20000" data-nokit="15000">5 days advanced training — R20 000 with kit / R15 000 without</option>
+            <option value="5-day-beginner" data-price="15000" data-nokit="10000">5 days beginner class — R15 000 with kit / R10 000 without</option>
+          </select>
+
+          <fieldset>
+            <legend>Kit option</legend>
+            <label><input type="radio" name="kit" value="with" checked /> With kit</label>
+            <label><input type="radio" name="kit" value="without" /> Without kit</label>
+          </fieldset>
+
+          <label for="fullName">Full name</label>
+          <input class="input" id="fullName" name="fullName" required />
+          <label for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" required />
+          <label for="phone">Phone</label>
+          <input class="input" id="phone" name="phone" type="tel" required />
+          <label for="date">Start date</label>
+          <input class="input" id="date" name="date" type="date" required />
+
+          <div class="total">Total: <span id="course-total">R0.00</span></div>
+          <div class="note">Payment will be made at the shop. You can print the booking confirmation after submission.</div>
+          <button class="btn" type="submit">Confirm Booking</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div data-include="footer"></div>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

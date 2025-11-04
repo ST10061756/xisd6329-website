@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Products – Duza’s Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div data-include="header"></div>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2>Products</h2>
+        <p class="lead">Care and styling essentials curated for the Duza look.</p>
+        <div class="prod-grid">
+          <article class="prod-card">
+            <div class="prod-media"><img src="/Images/Products/AfterCareBumpControl.jpg" alt="AfterCare Bump Control" /></div>
+            <div class="prod-body">
+              <div class="prod-title">AfterCare Bump Control</div>
+              <div class="prod-actions"><button class="btn" data-view="/Images/Products/AfterCareBumpControl.jpg">Quick view</button></div>
+            </div>
+          </article>
+          <article class="prod-card">
+            <div class="prod-media"><img src="/Images/Products/Brush.jpg" alt="Brush" /></div>
+            <div class="prod-body">
+              <div class="prod-title">Brush</div>
+              <div class="prod-actions"><button class="btn" data-view="/Images/Products/Brush.jpg">Quick view</button></div>
+            </div>
+          </article>
+          <article class="prod-card">
+            <div class="prod-media"><img src="/Images/Products/Durag.jpg" alt="Durag" /></div>
+            <div class="prod-body">
+              <div class="prod-title">Durag</div>
+              <div class="prod-actions"><button class="btn" data-view="/Images/Products/Durag.jpg">Quick view</button></div>
+            </div>
+          </article>
+          <article class="prod-card">
+            <div class="prod-media"><img src="/Images/Products/HardClubBrush1.jpg" alt="Hard Club Brush" /></div>
+            <div class="prod-body">
+              <div class="prod-title">Hard Club Brush</div>
+              <div class="prod-actions"><button class="btn" data-view="/Images/Products/HardClubBrush1.jpg">Quick view</button></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="prod-grid centered" style="margin-top:16px;">
+          <article class="prod-card">
+            <div class="prod-media"><img src="/Images/Products/MagicTwistSponge.jpg" alt="Magic Twist Sponge" /></div>
+            <div class="prod-body">
+              <div class="prod-title">Magic Twist Sponge</div>
+              <div class="prod-actions"><button class="btn" data-view="/Images/Products/MagicTwistSponge.jpg">Quick view</button></div>
+            </div>
+          </article>
+          <article class="prod-card">
+            <div class="prod-media"><img src="/Images/Products/WaveControlPomade.jpg" alt="Wave Control Pomade" /></div>
+            <div class="prod-body">
+              <div class="prod-title">Wave Control Pomade</div>
+              <div class="prod-actions"><button class="btn" data-view="/Images/Products/WaveControlPomade.jpg">Quick view</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-include="footer"></div>
+  <script src="/js/main.js" defer></script>
+  <script>
+    document.addEventListener('click', (e)=>{
+      const btn = e.target.closest('[data-view]'); if(!btn) return;
+      e.preventDefault();
+      const overlay = document.getElementById('img-lightbox');
+      if(overlay){ overlay.querySelector('img').src = btn.dataset.view; overlay.style.display = 'flex'; }
+      else { window.open(btn.dataset.view, '_blank'); }
+    });
+  </script>
+</body>
+</html>

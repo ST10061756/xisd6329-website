@@ -1,0 +1,242 @@
+{
+  "categories": [
+    {
+      "name": "Short hair (13mm)",
+      "items": [
+        { "name": "Cut & Airbrush", "price": 100, "desc": "Cut enhanced with black spray dye" },
+        { "name": "Cut & temporary dye", "price": 120, "desc": "Cut brushed with black dye" },
+        { "name": "Cut & Permanent Dye", "price": 150, "desc": "Cut with black dye and wash" },
+        { "name": "Cut and Bleach", "price": 200 },
+        { "name": "Cut and colour", "price": 250 },
+        { "name": "Temporary colour", "price": 50 },
+        { "name": "Curls", "price": 150 },
+        { "name": "Line/Design", "price": 10 },
+        { "name": "Trim", "price": 30, "desc": "Trim and fiber" },
+        { "name": "Pre Wash", "price": 50, "desc": "Hair wash before haircut" },
+        { "name": "Beard grooming", "price": 20, "desc": "Trim and maintenance" },
+        { "name": "Temporary dye only", "price": 50 },
+        { "name": "Permanent dye only", "price": 100 }
+      ]
+    },
+    {
+      "name": "High-top Fade",
+      "items": [
+        { "name": "Cut & Airbrush", "price": 100, "desc": "Cut enhanced with black spray dye" },
+        { "name": "Cut & temporary dye", "price": 150 },
+        { "name": "Cut & Permanent Dye", "price": 180, "desc": "Cut with black dye and wash" },
+        { "name": "Cut and Bleach", "price": 200 },
+        { "name": "Cut and colour", "price": 250 },
+        { "name": "Temporary colour", "price": 50 },
+        { "name": "Curls", "price": 150 },
+        { "name": "Line/Design", "price": 10 },
+        { "name": "Trim", "price": 30 },
+        { "name": "Pre Wash", "price": 50 },
+        { "name": "Beard grooming", "price": 20 },
+        { "name": "Temporary dye only", "price": 50 },
+        { "name": "Permanent dye only", "price": 120 }
+      ]
+    },
+    {
+      "name": "Brush",
+      "items": [
+        { "name": "Temporary dye only", "price": 20 },
+        { "name": "Permanent dye only", "price": 100 }
+      ]
+    },
+    {
+      "name": "Brush cut (low fade)",
+      "items": [
+        { "name": "Cut & Airbrush", "price": 80, "desc": "Cut enhanced with black spray dye" },
+        { "name": "Cut & temporary dye", "price": 100, "desc": "Cut brushed with black dye" },
+        { "name": "Cut & permanent dye", "price": 150, "desc": "Cut with black dye and wash" },
+        { "name": "Cut & bleach", "price": 180 },
+        { "name": "Cut & colour", "price": 230 },
+        { "name": "Pre Wash", "price": 40, "desc": "Hair wash before haircut" },
+        { "name": "Beard grooming", "price": 20, "desc": "Trim and maintenance" },
+        { "name": "Trim", "price": 30, "desc": "Trim and fiber" },
+        { "name": "Line/design", "price": 10 },
+        { "name": "Temporary dye only", "price": 20 },
+        { "name": "Permanent dye only", "price": 100 }
+      ]
+    },
+    {
+      "name": "Brush Taper fade / Brush",
+      "items": [
+        { "name": "Cut & Airbrush", "price": 100, "desc": "Cut enhanced with black spray dye" },
+        { "name": "Cut & temporary dye", "price": 120, "desc": "Cut brushed with black dye" },
+        { "name": "Cut & permanent dye", "price": 150, "desc": "Cut with black dye and wash" },
+        { "name": "Cut & bleach", "price": 200 },
+        { "name": "Cut & colour", "price": 250 },
+        { "name": "Pre Wash", "price": 40, "desc": "Hair wash before haircut" },
+        { "name": "Beard grooming", "price": 20, "desc": "Trim and maintenance" },
+        { "name": "Trim", "price": 40, "desc": "Trim and fiber" },
+        { "name": "Line/design", "price": 10 },
+        { "name": "Temporary dye only", "price": 20 },
+        { "name": "Permanent dye only", "price": 100 }
+      ]
+    },
+    {
+      "name": "Reverse fade (Oscar Mbo)",
+      "items": [
+        { "name": "Cut & Airbrush", "price": 100, "desc": "Cut enhanced with black spray dye" },
+        { "name": "Cut & temporary dye", "price": 120, "desc": "Cut brushed with black dye" },
+        { "name": "Cut & permanent dye", "price": 150, "desc": "Cut with black dye and wash" },
+        { "name": "Cut & bleach", "price": 180 },
+        { "name": "Cut & colour", "price": 230 },
+        { "name": "Pre Wash", "price": 40 },
+        { "name": "Beard grooming", "price": 20, "desc": "Trim and maintenance" },
+        { "name": "Trim", "price": 30, "desc": "Trim and fiber" },
+        { "name": "Line/design", "price": 10 },
+        { "name": "Temporary dye only", "price": 20 },
+        { "name": "Permanent dye only", "price": 100 }
+      ]
+    },
+    {
+      "name": "Taper fade (short hair)",
+      "items": [
+        { "name": "Cut & Airbrush", "price": 120, "desc": "Cut + airbrush spray + hair fiber" },
+        { "name": "Cut & temporary dye", "price": 150, "desc": "Cut brushed with temporary dye" },
+        { "name": "Cut & permanent dye", "price": 180, "desc": "Cut, dye and wash" },
+        { "name": "Cut & Bleach", "price": 200 },
+        { "name": "Cut & Colour", "price": 250 },
+        { "name": "Temporary colour", "price": 50, "desc": "Spray colour only" },
+        { "name": "Curls", "price": 150 },
+        { "name": "line/design", "price": 10 },
+        { "name": "Trim", "price": 50 },
+        { "name": "Pre Wash", "price": 50 },
+        { "name": "Beard grooming", "price": 20, "desc": "Trim and enhancement" },
+        { "name": "Temporary dye only", "price": 50 },
+        { "name": "Permanent dye only", "price": 120 }
+      ]
+    },
+    {
+      "name": "Taper fade (long hair)",
+      "items": [
+        { "name": "Cut & Airbrush", "price": 150, "desc": "Cut + airbrush spray + hair fiber" },
+        { "name": "Cut & temporary dye", "price": 180, "desc": "Cut brushed with temporary dye" },
+        { "name": "Cut & permanent dye", "price": 230, "desc": "Cut, dye and wash" },
+        { "name": "Cut & Bleach", "price": 250 },
+        { "name": "Cut & Colour", "price": 300 },
+        { "name": "Temporary colour", "price": 50, "desc": "Spray colour only" },
+        { "name": "Curls", "price": 200 },
+        { "name": "line/design", "price": 10 },
+        { "name": "Trim", "price": 50 },
+        { "name": "Pre Wash", "price": 50 },
+        { "name": "Beard grooming", "price": 20, "desc": "Trim and enhancement" },
+        { "name": "Temporary dye only", "price": 80 },
+        { "name": "Permanent dye only", "price": 150 }
+      ]
+    },
+    {
+      "name": "Mohawk (short hair)",
+      "items": [
+        { "name": "Cut & Airbrush", "price": 120, "desc": "Cut + airbrush spray + hair fiber" },
+        { "name": "Cut & temporary dye", "price": 150 },
+        { "name": "Cut & permanent dye", "price": 180, "desc": "Cut, dye and wash" },
+        { "name": "Cut & Bleach", "price": 200 },
+        { "name": "Cut & Colour", "price": 250 },
+        { "name": "Temporary colour", "price": 50 },
+        { "name": "Curls", "price": 150 },
+        { "name": "line/design", "price": 10 },
+        { "name": "Trim", "price": 50 },
+        { "name": "Pre Wash", "price": 50 },
+        { "name": "Beard grooming", "price": 20, "desc": "Trim and enhancement" },
+        { "name": "Temporary dye only", "price": 50 },
+        { "name": "Permanent dye only", "price": 120 }
+      ]
+    },
+    {
+      "name": "Mohawk (long hair)",
+      "items": [
+        { "name": "Cut & Airbrush", "price": 150, "desc": "Cut + airbrush spray + hair fiber" },
+        { "name": "Cut & temporary dye", "price": 180 },
+        { "name": "Cut & permanent dye", "price": 230, "desc": "Cut, dye and wash" },
+        { "name": "Cut & Bleach", "price": 250 },
+        { "name": "Cut & Colour", "price": 300 },
+        { "name": "Temporary colour", "price": 50 },
+        { "name": "Curls", "price": 200 },
+        { "name": "line/design", "price": 10 },
+        { "name": "Trim", "price": 50 },
+        { "name": "Pre Wash", "price": 50 },
+        { "name": "Beard grooming", "price": 20, "desc": "Trim and enhancement" },
+        { "name": "Temporary dye only", "price": 80 },
+        { "name": "Permanent dye only", "price": 150 }
+      ]
+    },
+    {
+      "name": "Chiskop / Bold head",
+      "items": [
+        { "name": "Going bold", "price": 50 },
+        { "name": "Beard grooming", "price": 20 },
+        { "name": "Wash", "price": 30 }
+      ]
+    },
+    {
+      "name": "Kids – Short hair",
+      "items": [
+        { "name": "Cut", "price": 80 },
+        { "name": "Cut & temporary dye", "price": 100 },
+        { "name": "Cut & permanent dye", "price": 130 },
+        { "name": "Lines/Design", "price": 10 },
+        { "name": "Temporary colour", "price": 20 }
+      ]
+    },
+    {
+      "name": "Kids – Medium hair",
+      "items": [
+        { "name": "Cut", "price": 100 },
+        { "name": "Cut & temporary dye", "price": 120 },
+        { "name": "Cut & permanent dye", "price": 150 },
+        { "name": "Lines/Design", "price": 10 },
+        { "name": "Temporary colour", "price": 20 }
+      ]
+    },
+    {
+      "name": "Kids – Long hair",
+      "items": [
+        { "name": "Cut", "price": 100 },
+        { "name": "Cut & temporary dye", "price": 150 },
+        { "name": "Cut & permanent dye", "price": 180 },
+        { "name": "Lines/Design", "price": 10 },
+        { "name": "Temporary colour", "price": 20 }
+      ]
+    },
+    {
+      "name": "Piercings",
+      "items": [
+        { "name": "Nose piercing", "price": 150 },
+        { "name": "Belly/Naval", "price": 200 },
+        { "name": "Septum", "price": 200 },
+        { "name": "Smiley", "price": 180 },
+        { "name": "Tongue", "price": 200 },
+        { "name": "Medusa", "price": 180 },
+        { "name": "Eyebrow", "price": 200 },
+        { "name": "Labret", "price": 180 },
+        { "name": "Madonna", "price": 200 },
+        { "name": "Tragus", "price": 200 },
+        { "name": "Single lobe", "price": 100 },
+        { "name": "Helix", "price": 180 },
+        { "name": "Daith", "price": 200 }
+      ]
+    }
+  ],
+  "addons": [
+    { "name": "Line/Design", "price": 10 },
+    { "name": "Pre Wash", "price": 50 },
+    { "name": "Beard grooming", "price": 20 },
+    { "name": "Airbrush", "price": 100 },
+    { "name": "Temporary dye", "price": 50 },
+    { "name": "Permanent dye", "price": 100 },
+    { "name": "Curls", "price": 150 },
+    { "name": "Trim", "price": 30 }
+  ],
+  "hours": [
+    { "day": "Monday", "open": "09:00", "close": "19:00" },
+    { "day": "Tuesday", "closed": true },
+    { "day": "Wednesday", "open": "09:00", "close": "19:00" },
+    { "day": "Thursday", "open": "09:00", "close": "19:00" },
+    { "day": "Friday", "open": "08:00", "close": "19:00" },
+    { "day": "Saturday", "open": "08:00", "close": "17:00" },
+    { "day": "Sunday", "open": "08:00", "close": "19:00" }
+  ]
+}

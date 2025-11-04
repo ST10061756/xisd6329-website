@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Services – Duza’s Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div data-include="header"></div>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2>Our Services & Prices</h2>
+        <p class="lead">Choose a base service and optional add-ons. Pricing updates in real-time. Pay at shop.</p>
+        <div class="services-layout">
+          <aside class="services-aside">
+            <div class="booking sticky">
+              <h3 style="margin-top:0;">Build your service</h3>
+              <form id="booking-form" class="form" aria-label="Booking form">
+                <label for="baseService">Base Service</label>
+                <select name="baseService" id="baseService" class="input" required></select>
+
+                <details class="addons" open>
+                  <summary>Customize add-ons</summary>
+                  <div class="addons-grid">
+                    <label class="chip"><input type="checkbox" class="addon" data-price="10" value="Line/Design" /> Line/Design <span class="chip-price">R10</span></label>
+                    <label class="chip"><input type="checkbox" class="addon" data-price="50" value="Pre Wash" /> Pre Wash <span class="chip-price">R50</span></label>
+                    <label class="chip"><input type="checkbox" class="addon" data-price="20" value="Beard grooming" /> Beard grooming <span class="chip-price">R20</span></label>
+                    <label class="chip"><input type="checkbox" class="addon" data-price="100" value="Airbrush" /> Airbrush <span class="chip-price">R100</span></label>
+                    <label class="chip"><input type="checkbox" class="addon" data-price="50" value="Temporary dye" /> Temporary dye <span class="chip-price">R50</span></label>
+                    <label class="chip"><input type="checkbox" class="addon" data-price="100" value="Permanent dye" /> Permanent dye <span class="chip-price">R100</span></label>
+                    <label class="chip"><input type="checkbox" class="addon" data-price="150" value="Curls" /> Curls <span class="chip-price">R150</span></label>
+                    <label class="chip"><input type="checkbox" class="addon" data-price="30" value="Trim" /> Trim <span class="chip-price">R30</span></label>
+                  </div>
+                </details>
+
+                <label for="fullName">Full name</label>
+                <input class="input" id="fullName" name="fullName" required />
+                <label for="email">Email</label>
+                <input class="input" id="email" name="email" type="email" required />
+                <label for="phone">Phone</label>
+                <input class="input" id="phone" name="phone" type="tel" required />
+                <label for="date">Date</label>
+                <input class="input" id="date" name="date" type="date" required />
+                <label for="time">Time</label>
+                <input class="input" id="time" name="time" type="time" required />
+                <label for="barber">Preferred barber (optional)</label>
+                <input class="input" id="barber" name="barber" />
+
+                <div class="total">Total: <span id="booking-total">R0.00</span></div>
+                <div id="addons-selected" class="addons-selected"></div>
+                <div class="note">Payment will be made at the shop. You can print the booking confirmation after submission.</div>
+                <button class="btn" type="submit">Confirm Booking</button>
+              </form>
+            </div>
+          </aside>
+          <div class="services-main">
+            <div class="services-controls">
+              <div id="svc-filters" class="services-cats"></div>
+              <input id="services-search" class="input" placeholder="Search (e.g., fade, dye)" aria-label="Search services"/>
+            </div>
+            <div id="svc-cards" class="svc-cards-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-include="footer"></div>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

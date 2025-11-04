@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Duza’s Barbershop</title>
+  <meta name="description" content= "WELCOME TO DUZA'S BARBERSHOP" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Barbershop",
+    "name": "Duza’s Barbershop",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Pietersburg",
+      "addressLocality": "Limpopo",
+      "postalCode": "0727",
+      "addressCountry": "ZA"
+    },
+    "telephone": "+27 81 862 4001",
+    "email": "duzamedusa@gmail.com"
+  }
+  </script>
+</head>
+<body>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <div data-include="header"></div>
+
+  <main>
+    <section class="hero" aria-label="Hero">
+      <div class="container">
+        <div class="hero-card">
+          <h1>WELCOME TO DUZA'S BARBERSHOP</h1>
+          <p>Black & White aesthetic. Book your next experience at Duza’s Barbershop.</p>
+          <a class="cta" href="/services.html">Book a Service</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container stack" style="--stack-gap: 12px;">
+        <h2>Loyalty Rewards</h2>
+        <p class="lead">Earn points on every service. Unlock free styling, haircuts, and products.</p>
+        <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#111,#333);display:flex;align-items:center;justify-content:center;color:#ffd54f;font-weight:800;">⭐</div>
+            <div>
+              <div style="font-weight:700;">Track your points</div>
+              <div class="meta">100 → Free styling · 190 → Free haircut · 500 → Free product</div>
+            </div>
+          </div>
+          <div class="actions"><a class="btn" href="/loyalty.html">View Loyalty</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container stack" style="--stack-gap: 12px;">
+        <h2>Highlights</h2>
+        <p class="lead">Haircuts, piercings, and professional barber courses.</p>
+        <div class="grid home-highlights">
+          <article class="card">
+            <img class="card-cover" src="/Images/Haircuts/Fade1.jpg" alt="Haircut highlight" />
+            <div><h3>Hair Services</h3><p class="meta">Fades, tapers, brush, mohawks, dyes.</p></div>
+            <div class="actions"><a class="btn" href="/services.html">View Services</a></div>
+          </article>
+          <article class="card">
+            <img class="card-cover" src="/Images/Piercings/NosePiercing1.jpg" alt="Piercing highlight" />
+            <div><h3>Piercings</h3><p class="meta">Nose, septum, tongue, and more.</p></div>
+            <div class="actions"><a class="btn" href="/services.html#piercings">View Piercings</a></div>
+          </article>
+          <article class="card">
+            <img class="card-cover" src="/Images/Haircuts/Fade14.jpg" alt="Courses highlight" />
+            <div><h3>Courses</h3><p class="meta">Beginner and advanced training. With/without kit.</p></div>
+            <div class="actions"><a class="btn" href="/courses.html">Explore Courses</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container stack" style="--stack-gap: 12px;">
+        <h2>Gallery</h2>
+        <p class="lead">A curated glimpse of our work.</p>
+        <div class="marquee">
+          <div id="home-gallery" class="marquee-track"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-include="footer"></div>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

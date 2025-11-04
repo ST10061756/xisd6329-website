@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login – Duza’s Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div data-include="header"></div>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2>Login</h2>
+        <form id="login-form" class="form">
+          <label for="email">Email</label>
+          <input id="email" class="input" type="email" required />
+          <label for="password">Password</label>
+          <div style="position: relative;">
+            <input id="password" class="input" type="password" required style="padding-right: 45px;" />
+            <button type="button" id="toggle-password" class="password-toggle" aria-label="Toggle password visibility" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1.2rem; padding: 4px 8px;">👁️</button>
+          </div>
+          <button class="btn" type="submit">Login</button>
+          <p class="meta" style="margin: 8px 0 0; text-align:center;"><a id="forgot-password" href="#" class="btn-link">Forgot password?</a></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div data-include="footer"></div>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

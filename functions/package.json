@@ -1,0 +1,28 @@
+{
+  "name": "duzas-barbershop-functions",
+  "engines": {
+    "node": "^18"
+  },
+  "scripts": {
+    "build": "echo No build step",
+    "deploy": "firebase deploy --only functions"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.5.0",
+    "firebase-functions": "^4.4.1"
+  }
+}
+
+{
+  "name": "duza-functions",
+  "engines": { "node": "18" },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "firebase-admin": "^11.11.1",
+    "firebase-functions": "^4.4.1",
+    "@sendgrid/mail": "^7.7.0"
+  }
+}
+
+

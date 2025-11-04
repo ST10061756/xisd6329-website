@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard – Duza’s Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div data-include="header"></div>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2>Admin Dashboard</h2>
+        <div class="grid">
+          <section class="card" aria-label="Upcoming bookings" style="background: rgba(16,16,16,0.7); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow: 0 10px 24px var(--shadow);">
+            <h3 style="margin:0 0 10px; letter-spacing:.08em; text-transform:uppercase;">Bookings</h3>
+            <div id="admin-bookings" class="grid"></div>
+          </section>
+          <section class="card" aria-label="Announcements composer" style="background: rgba(16,16,16,0.7); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow: 0 10px 24px var(--shadow);">
+            <h3 style="margin:0 0 10px; letter-spacing:.08em; text-transform:uppercase;">Compose Announcement</h3>
+            <form id="ann-form" class="form">
+              <label>Title</label>
+              <input id="ann-title" class="input" />
+              <label>Body</label>
+              <input id="ann-body" class="input" />
+              <button class="btn" type="submit">Publish</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-include="footer"></div>
+  <script type="module">
+    import { auth, onAuth, getBookings, saveAnnouncement, updateBookingStatus, emailAnnouncement } from '/js/firebase.js';
+    
+    let currentBookings = [];
+    
+    async function loadBookings(){
+      currentBookings = await getBookings();
+      const host = document.getElementById('admin-bookings');
+      if(!currentBookings.length){ 
+        host.innerHTML = '<p class="meta">No bookings yet.</p>'; 
+        return;
+      }
+      host.innerHTML = currentBookings.map(b=>{
+        const status = b.status || 'pending';
+        const statusColor = status === 'completed' ? '#4caf50' : status === 'cancelled' ? '#f44336' : '#ff9800';
+        const pointsInfo = b.pointsAwarded ? `<br/><small style="color:#4caf50;">✓ ${b.pointsAwarded} loyalty points awarded</small>` : '';
+        return `
+          <article class='card' style="border-left: 4px solid ${statusColor};">
+            <h4>${b.fullName||'Customer'}</h4>
+            <p class='meta'>
+              ${b.baseService||b.course||'Service'} — ${b.date||''} ${b.time||''}<br/>
+              Total: R${b.total||0}<br/>
+              Status: <strong style="color:${statusColor};">${status.toUpperCase()}</strong>
+              ${pointsInfo}
+            </p>
+            <div class="actions" style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+              ${status === 'pending' ? `<button class="btn" onclick="markAccepted('${b.id}')" style="font-size: 0.85rem; padding: 8px 12px;">Accept</button>` : ''}
+              ${status !== 'completed' ? `<button class="btn" onclick="markCompleted('${b.id}')" style="font-size: 0.85rem; padding: 8px 12px;">✓ Service Completed</button>` : ''}
+              ${status !== 'cancelled' && status !== 'completed' ? `<button class="btn-link" onclick="markCancelled('${b.id}')" style="font-size: 0.85rem; padding: 8px 12px;">Cancel</button>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+    
+    window.markCompleted = async function(bookingId){
+      if(!confirm('Mark this service as completed? Loyalty points will be awarded automatically.')) return;
+      try {
+        await updateBookingStatus(bookingId, 'completed', true);
+        alert('Service marked as completed! Loyalty points have been awarded.');
+        await loadBookings();
+      } catch(err){
+        alert('Error: ' + err.message);
+      }
+    };
+    
+    window.markCancelled = async function(bookingId){
+      if(!confirm('Cancel this booking?')) return;
+      try {
+        await updateBookingStatus(bookingId, 'cancelled', false);
+        alert('Booking cancelled.');
+        await loadBookings();
+      } catch(err){
+        alert('Error: ' + err.message);
+      }
+    };
+    window.markAccepted = async function(bookingId){
+      try {
+        await updateBookingStatus(bookingId, 'accepted', false);
+        await loadBookings();
+      } catch(err){
+        alert('Error: ' + err.message);
+      }
+    };
+    
+    document.addEventListener('DOMContentLoaded', async ()=>{
+      // Check auth state
+      onAuth(async (user)=>{
+        if(!user){ 
+          alert('Please login to access the dashboard.'); 
+          window.location.href='/login.html'; 
+          return; 
+        }
+        await loadBookings();
+      });
+      
+      const form = document.getElementById('ann-form');
+      if(form){
+        form.addEventListener('submit', async (e)=>{
+          e.preventDefault();
+          const title = document.getElementById('ann-title').value;
+          const body = document.getElementById('ann-body').value;
+          if(!title || !body){ alert('Please fill in both title and body.'); return; }
+          try {
+            const createdAt = Date.now();
+            await saveAnnouncement({ title, body, createdAt });
+            // Trigger email notifications
+            try { 
+              const result = await emailAnnouncement({ title, body, createdAt });
+              alert(`✅ Update posted and emails sent successfully (to ${result.sent || 0} users).`);
+            } catch(mailErr){
+              console.warn('Email send failed', mailErr);
+              alert('Update posted. Email sending is not configured or failed.');
+            }
+            form.reset();
+          } catch(err){
+            alert('Error publishing announcement: ' + err.message);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

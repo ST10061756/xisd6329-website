@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - Duza's Barbershop</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="icon" type="image/png" href="Images/DuzaLogo.png">
+</head>
+<body>
+    <div class="parallax-bg"></div>
+    <nav>
+        <div class="logo"><img src="Images/DuzaLogo.png" alt="Duza Logo"><span>Duza's Barbershop</span></div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html" class="active">Our Services</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="updates.html">Updates</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="details.html">Our Details</a></li>
+            <li><a href="profile.html" class="hide-on-logout">Profile</a></li>
+            <li><a href="login.html" class="hide-on-login">Login/Register</a></li>
+            <li id="admin-dashboard-icon" class="admin-only"><img src="Images/DuzaLogo.png" alt="Admin"></li>
+        </ul>
+    </nav>
+    <main>
+      <section class="booking-section active">
+        <button class="close-btn" onclick="window.location.href='services.html'">×</button>
+        <h1>Book Your Appointment</h1>
+        <form id="bookingForm">
+          <label>Service Type
+            <select id="mainService" required>
+              <option value="">--Select service--</option>
+              <option value="short_hair">Short Haircut</option>
+              <option value="high_top">High-top Fade</option>
+              <option value="brush_cut">Brush Cut</option>
+              <option value="taper_fade">Taper Fade</option>
+              <option value="kids">Kids Haircut</option>
+              <option value="mohawk">Mohawk</option>
+              <option value="chiskop">Chiskop / Bald</option>
+              <option value="piercings">Piercing</option>
+              <option value="other">Other Service</option>
+            </select>
+          </label>
+          <div class="booking-options" id="serviceOptions">
+            <!-- Add-ons show here via JS (placeholder for now) -->
+            <label><input type="checkbox" data-add="Cut & Airbrush" data-price="100"> Cut & Airbrush (+R100)</label>
+            <label><input type="checkbox" data-add="Temporary Dye" data-price="50"> Temporary Dye (+R50)</label>
+            <label><input type="checkbox" data-add="Permanent Dye" data-price="100"> Permanent Dye (+R100)</label>
+            <label><input type="checkbox" data-add="Bleach" data-price="180"> Bleach (+R180)</label>
+            <label><input type="checkbox" data-add="Colour" data-price="250"> Colour (+R250)</label>
+            <label><input type="checkbox" data-add="Trimming" data-price="30"> Trimming (+R30)</label>
+            <label><input type="checkbox" data-add="Beard Grooming" data-price="20"> Beard Grooming (+R20)</label>
+            <label><input type="checkbox" data-add="Pre Wash" data-price="40"> Pre Wash (+R40)</label>
+          </div>
+          <div class="booking-total" id="bookingTotal">Total: R0</div>
+          <button type="submit" class="cta-button">Book Appointment</button>
+        </form>
+        <p style="margin-top:18px;color:#bfe5ff">Payment is in-shop after your cut. Please arrive on-time!</p>
+        <div id="notLoggedInMsg" style="display:none;color:#e43d3d;margin-top:10px;">Please <a href='login.html'>login</a> (or <a href='register.html'>register</a>) to book an appointment.</div>
+      </section>
+    </main>
+    <footer>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/duzabarbershop"><img src="Images/facebookIcon.png" alt="Facebook"></a>
+            <a href="https://www.instagram.com/duza_barbershop?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><img src="Images/InstaIcon.png" alt="Instagram"></a>
+            <a href="https://www.tiktok.com/@duza_the_barber?is_from_webapp=1&sender_device=pc"><img src="Images/tikIcon.png" alt="TikTok"></a>
+            <a href="https://wa.me/message/QZMJCQGQMPALA1"><img src="Images/whatsIcon.png" alt="WhatsApp"></a>
+        </div>
+        <div class="contact-details">
+            <p>📞 +27 81 862 4001 | ✉️ duzamedusa@gmail.com</p>
+            <p>📍 Pietersburg, Limpopo, 0727, South Africa</p>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Duza's Barbershop. All rights reserved.
+        </div>
+    </footer>
+    <script src="assets/js/main.js"></script>
+    <script>
+      // JS for booking total
+      const bookingForm = document.getElementById('bookingForm');
+      const bookingTotal = document.getElementById('bookingTotal');
+      const checkboxes = bookingForm.querySelectorAll('input[type=checkbox][data-add]');
+      function updateTotal() {
+        let total = 0;
+        checkboxes.forEach(c => { if (c.checked) total += parseInt(c.getAttribute('data-price')); });
+        bookingTotal.textContent = 'Total: R' + total;
+      }
+      checkboxes.forEach(c => c.onchange = updateTotal);
+      bookingForm.onsubmit = function(e) {
+        e.preventDefault();
+        // Placeholder: login check
+        let loggedIn = false; // To be wired with Firebase
+        if (!loggedIn) {
+          document.getElementById('notLoggedInMsg').style.display = 'block';
+          return false;
+        }
+        alert('Your appointment has been booked! (This would be saved in Firebase in live version.)');
+        return false;
+      };
+    </script>
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gallery – Duza’s Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div data-include="header"></div>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2>Gallery</h2>
+        <p class="lead">Browse our work. Use filters to view categories.</p>
+        <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+          <button class="btn-link" data-filter="all">All</button>
+          <button class="btn-link" data-filter="haircuts">Haircuts</button>
+          <button class="btn-link" data-filter="nails">Nails</button>
+          <button class="btn-link" data-filter="piercings">Piercings</button>
+        </div>
+        <div class="mt"></div>
+        <div id="gallery-grid" class="grid"></div>
+      </div>
+    </section>
+  </main>
+  <div data-include="footer"></div>
+  <script src="/js/main.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=>{
+      if(window.DuzaGallery && typeof window.DuzaGallery.init==='function') window.DuzaGallery.init();
+    });
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Loyalty • Duza’s Barbershop</title>
+  <meta name="description" content="Duza’s Barbershop Loyalty Program" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .loyalty-hero { padding: 48px 0; }
+    .loyalty-card { background: #0f0f0f; border: 1px solid #222; border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+    .loyalty-header { display:flex; align-items:center; gap:12px; }
+    .loyalty-badge { width:56px; height:56px; border-radius:14px; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg,#141414,#2b2b2b); font-size: 26px; }
+    .progress-wrap { margin-top: 16px; }
+    .progress { height: 14px; background:#1a1a1a; border:1px solid #262626; border-radius:999px; overflow:hidden; }
+    .progress>div { height:100%; width:0%; background: linear-gradient(90deg,#FFD54F,#FF8A00); transition: width .5s ease; }
+    .progress-label { display:flex; justify-content:space-between; margin-top:8px; font-size:12px; color:#aaa; }
+    .milestones { display:grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:16px; }
+    .milestone { border:1px solid #262626; border-radius:12px; padding:12px; display:flex; align-items:center; gap:10px; }
+    .milestone .dot { width:18px; height:18px; border-radius:50%; background:#2a2a2a; border:1px solid #333; }
+    .milestone.unlocked { border-color:#3a3a3a; background: linear-gradient(135deg,rgba(255,213,79,0.08),rgba(255,138,0,0.05)); }
+    .milestone.unlocked .dot { background: #FFB300; border-color:#FF8A00; }
+    .ledger { margin-top:24px; }
+    .ledger-item { display:flex; justify-content:space-between; border-bottom:1px solid #1f1f1f; padding:10px 0; font-size:14px; }
+    .pill { padding:2px 8px; border-radius:999px; background:#171717; border:1px solid #2a2a2a; font-size:12px; }
+    .auth-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    @media (max-width: 640px) { .loyalty-header { align-items:flex-start; } }
+  </style>
+</head>
+<body>
+  <div data-include="header"></div>
+  <main>
+    <section class="loyalty-hero">
+      <div class="container">
+        <div class="loyalty-card">
+          <div class="loyalty-header">
+            <div class="loyalty-badge">⭐</div>
+            <div>
+              <h1 style="margin:0;">Loyalty Rewards</h1>
+              <div class="meta">Earn points on every service. Reach milestones for rewards.</div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; flex-wrap:wrap;">
+            <div id="points-pill" class="pill">Points: 0</div>
+            <div class="auth-actions">
+              <button id="loginBtn" class="btn" style="display:none;">Sign in</button>
+              <button id="logoutBtn" class="btn secondary" style="display:none;">Sign out</button>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress" aria-label="Progress to next reward"><div id="progressBar"></div></div>
+            <div id="progressLabel" class="progress-label"><span>0 / 100</span><span>Next: Free styling</span></div>
+          </div>
+
+          <div class="milestones" id="milestones">
+            <!-- populated by JS -->
+          </div>
+
+          <div class="ledger">
+            <h3 style="margin-bottom:8px;">Recent Activity</h3>
+            <div id="ledgerList" style="border-top:1px solid #1f1f1f;">
+              <!-- transactions -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container stack" style="--stack-gap:10px;">
+        <h2>How points work</h2>
+        <p>Designed so regulars hit 100 points in ~2 months.</p>
+        <ul>
+          <li>Haircut: <strong>40 pts</strong></li>
+          <li>Styling: <strong>25 pts</strong></li>
+          <li>Beard trim: <strong>20 pts</strong></li>
+          <li>Shave: <strong>20 pts</strong></li>
+          <li>Color: <strong>45 pts</strong></li>
+          <li>Wash: <strong>10 pts</strong></li>
+          <li>Product purchases: <strong>1 pt per currency unit</strong></li>
+        </ul>
+        <p>Milestones: <strong>100</strong> → Free styling, <strong>190</strong> → Free haircut, <strong>500</strong> → Free product.</p>
+      </div>
+    </section>
+  </main>
+  <div data-include="footer"></div>
+
+  <!-- Firebase SDKs -->
+  <script type="module" src="/js/firebase-init.js"></script>
+  <script type="module" src="/js/loyalty.js"></script>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Loyalty Points – Duza’s Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div data-include="header"></div>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2>Loyalty Points</h2>
+        <p class="lead">Earn points every time you complete a service at Duza’s Barbershop.</p>
+        <div id="points-card" class="card" style="background: rgba(76, 175, 80, 0.1); border: 1px solid #2a2a2a; border-radius: 14px; padding: 18px; box-shadow: 0 10px 24px var(--shadow);">
+          <h3 style="margin:0 0 8px; color:#4caf50; text-transform:uppercase; letter-spacing:.08em;">Your total points</h3>
+          <p id="points-total" style="font-size: 2.4rem; font-weight: 900; margin: 0;">0</p>
+        </div>
+
+        <div class="mt"></div>
+        <section class="card" style="background: rgba(16,16,16,0.7); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow: 0 10px 24px var(--shadow);">
+          <h3 style="margin:0 0 8px; letter-spacing:.08em; text-transform:uppercase;">History</h3>
+          <ul id="points-history" class="meta" style="margin:0; padding-left: 18px;"></ul>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div data-include="footer"></div>
+  <script type="module">
+    import { onAuth, getUserProfile, getLoyaltyHistory } from '/js/firebase.js';
+    document.addEventListener('DOMContentLoaded', ()=>{
+      onAuth(async (user)=>{
+        if(!user){ alert('Login required to view points.'); window.location.href='/login.html'; return; }
+        const prof = await getUserProfile(user.email);
+        document.getElementById('points-total').textContent = (prof && prof.loyaltyPoints) ? prof.loyaltyPoints : 0;
+        const hist = await getLoyaltyHistory(user.email);
+        const list = document.getElementById('points-history');
+        if(!hist.length){ list.innerHTML = '<li>No history yet.</li>'; }
+        else { list.innerHTML = hist.map(h=>`<li>+${h.points} pts — ${h.source||'award'}</li>`).join(''); }
+      });
+    });
+  </script>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
+
+

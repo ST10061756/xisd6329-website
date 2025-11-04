@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Duza's Barbershop</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="icon" type="image/png" href="Images/DuzaLogo.png">
+</head>
+<body>
+    <div class="parallax-bg"></div>
+    <nav>
+        <div class="logo"><img src="Images/DuzaLogo.png" alt="Duza Logo"><span>Duza's Barbershop</span></div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="updates.html">Updates</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="details.html">Our Details</a></li>
+            <li><a href="profile.html" class="hide-on-logout">Profile</a></li>
+            <li><a href="login.html" class="hide-on-login">Login/Register</a></li>
+            <li id="admin-dashboard-icon" class="admin-only"><img src="Images/DuzaLogo.png" alt="Admin"></li>
+        </ul>
+    </nav>
+    <main>
+      <section class="admin-dashboard">
+        <div class="admin-access-denied" style="display:none;">
+          <h2>Access Denied</h2>
+          <p>Sorry, this page is for administrators only.</p>
+        </div>
+        <div class="admin-panel" style="display:block;">
+          <h1>Welcome, Admin!</h1>
+          <div class="admin-card-grid">
+            <a href="#" class="admin-card">Manage Bookings</a>
+            <a href="#" class="admin-card">Manage Users</a>
+            <a href="#" class="admin-card">Announcements</a>
+            <a href="#" class="admin-card">Products/Inventory</a>
+            <a href="#" class="admin-card">Site Settings</a>
+          </div>
+          <p class="admin-instruct">(Future: All management features will be wired to Firebase Dashboard.)</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/duzabarbershop"><img src="Images/facebookIcon.png" alt="Facebook"></a>
+            <a href="https://www.instagram.com/duza_barbershop?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><img src="Images/InstaIcon.png" alt="Instagram"></a>
+            <a href="https://www.tiktok.com/@duza_the_barber?is_from_webapp=1&sender_device=pc"><img src="Images/tikIcon.png" alt="TikTok"></a>
+            <a href="https://wa.me/message/QZMJCQGQMPALA1"><img src="Images/whatsIcon.png" alt="WhatsApp"></a>
+        </div>
+        <div class="contact-details">
+            <p>📞 +27 81 862 4001 | ✉️ duzamedusa@gmail.com</p>
+            <p>📍 Pietersburg, Limpopo, 0727, South Africa</p>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Duza's Barbershop. All rights reserved.
+        </div>
+    </footer>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
+
+
+
+
+

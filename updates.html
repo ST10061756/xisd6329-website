@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Updates – Duza’s Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div data-include="header"></div>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2>Updates & Announcements</h2>
+        <p class="lead">Sign up to receive news, promotions, and openings. Fully synced with Firebase.</p>
+        <form id="subscribe-form" class="form">
+          <label for="subEmail">Email</label>
+          <input id="subEmail" class="input" type="email" placeholder="you@example.com" />
+          <label for="subPhone">SMS (Phone)</label>
+          <input id="subPhone" class="input" type="tel" placeholder="e.g. +27..." />
+          <button class="btn" type="submit">Subscribe</button>
+        </form>
+        <div class="mt"></div>
+        <h3 class="center">Recent Announcements</h3>
+        <div id="announcements" class="grid"></div>
+      </div>
+    </section>
+  </main>
+  <div data-include="footer"></div>
+  <script type="module">
+    import { getAnnouncements, saveSubscriber } from '/js/firebase.js';
+    document.addEventListener('DOMContentLoaded', async ()=>{
+      const ann = await getAnnouncements();
+      const host = document.getElementById('announcements');
+      if(!ann.length){ host.innerHTML = '<p class="center meta">No announcements yet.</p>'; }
+      else {
+        host.innerHTML = ann.map(a=>`<article class='card' style="background: rgba(16,16,16,0.7); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow: 0 10px 24px var(--shadow);">
+          <h3 style="margin:0 0 6px; letter-spacing:.06em; text-transform:uppercase;">${a.title||'Announcement'}</h3>
+          <p class='meta' style="margin:0; color:var(--muted);">${a.body||''}</p>
+        </article>`).join('');
+      }
+
+      const form = document.getElementById('subscribe-form');
+      form.addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        const email = document.getElementById('subEmail').value.trim();
+        const phone = document.getElementById('subPhone').value.trim();
+        if(!email && !phone){ alert('Please enter email or phone.'); return; }
+        try { await saveSubscriber({ email: email||null, phone: phone||null }); alert('Subscribed successfully!'); form.reset(); }
+        catch(err){ alert(err.message || 'Subscription failed'); }
+      });
+    });
+  </script>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
